@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CNC Cloud | 工业生产即时异常预警系统</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#050505',
+                        surface: '#0d0d0d',
+                        border: '#1a1a1a',
+                        text: '#f2f2f2',
+                        muted: '#a3a3a3',
+                        accent: '#3b82f6',
+                        success: '#22c55e',
+                        warning: '#eab308',
+                        danger: '#ef4444',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            background-color: #050505;
+            color: #f2f2f2;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .bg-grid {
+            background-size: 60px 60px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        .hero-glow {
+            background: radial-gradient(circle at 50% -20%, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+        }
+
+        .glass-card {
+            background: rgba(13, 13, 13, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+        }
+
+        .section-label {
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #3b82f6;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: currentColor;
+            opacity: 0.3;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .img-mask {
+            mask-image: linear-gradient(to bottom, black 80%, transparent);
+        }
+
+        .border-glow {
+            position: relative;
+        }
+
+        .border-glow::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+            z-index: -1;
+            border-radius: inherit;
+        }
+
+        @keyframes pulse-soft {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .animate-pulse-soft {
+            animation: pulse-soft 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-grid">
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 px-6 py-5 md:px-12 flex justify-between items-center glass-card border-b border-white/5">
+        <div class="flex items-center gap-3">
+            <div class="w-7 h-7 bg-accent rounded flex items-center justify-center font-bold text-white text-sm">C</div>
+            <span class="font-bold tracking-tight text-lg font-mono">CNC <span class="text-accent">Cloud</span></span>
+        </div>
+        <div class="hidden md:flex items-center gap-10 text-xs font-bold uppercase tracking-widest text-muted">
+            <a href="#features" class="hover:text-white transition-colors">核心亮点</a>
+            <a href="#architecture" class="hover:text-white transition-colors">技术架构</a>
+            <a href="#validation" class="hover:text-white transition-colors">算法实证</a>
+            <a href="index.html"
+                class="flex items-center gap-2 text-accent border border-accent/20 px-3 py-1.5 rounded hover:bg-accent/5 transition-all">
+                返回首页
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-48 pb-24 px-6 md:px-12 hero-glow overflow-hidden">
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <h1 class="text-5xl md:text-8xl font-bold tracking-tighter mb-8 leading-[0.95] reveal active">
+                CNC Cloud<br />
+                <span
+                    class="text-transparent bg-clip-text bg-gradient-to-b from-white to-muted">面向工业生产数据的<br />预测性维护平台</span>
+            </h1>
+            <p class="text-lg md:text-xl text-muted font-light max-w-3xl mx-auto mb-16 leading-relaxed reveal active"
+                style="transition-delay: 0.1s;">
+                专为工业 4.0 设计，融合边缘机器学习、高保真数字孪生与双模态 AI 智能体，提供从“数据采集”到“故障诊断”的全链路解决方案。
+            </p>
+
+            <!-- Performance Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-20 reveal active"
+                style="transition-delay: 0.2s;">
+                <div class="glass-card p-8 rounded-xl border-l-2 border-accent">
+                    <div class="text-4xl font-bold text-white mb-1">&lt; 2ms</div>
+                    <div class="text-[10px] text-muted font-mono uppercase tracking-[0.2em]">数据响应延迟 / Redis 快照</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl border-l-2 border-success">
+                    <div class="text-4xl font-bold text-white mb-1">99%+</div>
+                    <div class="text-[10px] text-muted font-mono uppercase tracking-[0.2em]">刀具磨损预测准确率</div>
+                </div>
+                <div class="glass-card p-8 rounded-xl border-l-2 border-warning">
+                    <div class="text-4xl font-bold text-white mb-1">3s</div>
+                    <div class="text-[10px] text-muted font-mono uppercase tracking-[0.2em]">全栈数据刷新率 / HTMX</div>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="relative max-w-5xl mx-auto rounded-2xl overflow-hidden border border-white/5 shadow-2xl reveal active"
+                style="transition-delay: 0.3s;">
+                <img src="images/IMG_Hero.png" alt="Dashboard Hero" class="w-full h-auto img-mask">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Macro Monitoring -->
+    <section id="features" class="py-32 px-6 md:px-12 bg-surface/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5 reveal">
+                    <div class="section-label mb-8">Macro-Level Monitoring</div>
+                    <h2 class="text-4xl font-bold mb-6 text-white leading-tight">5x5 全局设备<br />拓扑矩阵</h2>
+                    <p class="text-muted leading-relaxed mb-8">
+                        系统通过精密蜂巢矩阵即时呈现全厂 25 台设备的运行状态。采用 1.5px 极简边框与 1.5s 周期呼吸灯设计，将各设备的异常得分（Anomaly Score）直观具象化。
+                    </p>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <div class="w-2 h-2 rounded-full bg-success mt-2 animate-pulse-soft"></div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm mb-1">健康感知</h4>
+                                <p class="text-xs text-muted">绿、黄、红三色灯效快速定位全厂风险点。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="w-2 h-2 rounded-full bg-accent mt-2 animate-pulse-soft"></div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm mb-1">数据一致性</h4>
+                                <p class="text-xs text-muted">前端矩阵与后端数据流原子级同步，无显示滞后。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="md:col-span-7 reveal">
+                    <div class="rounded-2xl border border-white/10 overflow-hidden shadow-2xl glass-card p-2">
+                        <img src="images/IMG_Matrix.png" alt="Matrix View" class="w-full h-auto rounded-xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Micro Deepening -->
+    <section class="py-32 px-6 md:px-12 bg-black relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-24 reveal">
+                <div class="section-label justify-center mb-8">Micro-level Deepening</div>
+                <h2 class="text-5xl font-bold text-white mb-6">单机深度监控：从数据到决策的直达路径</h2>
+                <p class="text-muted max-w-2xl mx-auto">通过多维度的交互视角，实现对单体设备的毫米级精度解析。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 3D Twin -->
+                <div class="glass-card p-1 rounded-2xl flex flex-col reveal" style="transition-delay: 0.1s;">
+                    <div class="h-64 rounded-xl overflow-hidden mb-8 bg-surface">
+                        <img src="images/IMG_3D.png" alt="3D Twin"
+                            class="w-full h-full object-cover opacity-80 hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-6 pt-0">
+                        <h3 class="text-xl font-bold text-white mb-4">高保真数字孪生 (3D Twin)</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            系统根据 CNC/LAT/TML 不同机型自动加载对应的 3D 模型，提供可自由旋转、缩放的微观视角。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- AI Agent -->
+                <div class="glass-card p-1 rounded-2xl flex flex-col reveal" style="transition-delay: 0.2s;">
+                    <div class="h-64 rounded-xl overflow-hidden mb-8 bg-surface">
+                        <img src="images/IMG_Agent.png" alt="AI Agent"
+                            class="w-full h-full object-cover opacity-80 hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-6 pt-0">
+                        <h3 class="text-xl font-bold text-white mb-4">双模态 AI 智能助手</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            集成 Copilot 自动诊断与 Ask 语义问答。结合 RAG 技术检索本地知识库，提供专家级行动方案。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visual Evidence -->
+                <div class="glass-card p-1 rounded-2xl flex flex-col reveal" style="transition-delay: 0.3s;">
+                    <div class="h-64 rounded-xl overflow-hidden mb-8 bg-surface">
+                        <img src="images/IMG_Charts.png" alt="Charts"
+                            class="w-full h-full object-cover opacity-80 hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-6 pt-0">
+                        <h3 class="text-xl font-bold text-white mb-4">特征联动双轴图</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            将物理信号（主轴电流）与 AI 预测（失效置信度）叠加于同一时间轴，提供最直觉的「视觉证据」。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Architecture -->
+    <section id="architecture" class="py-32 px-6 md:px-12 bg-surface/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-7 reveal">
+                    <div class="glass-card p-4 rounded-3xl border border-white/10 shadow-inner">
+                        <img src="images/IMG_Arch.png" alt="Architecture Diagram" class="w-full h-auto rounded-2xl">
+                    </div>
+                </div>
+                <div class="md:col-span-5 reveal">
+                    <div class="section-label mb-8">Technical Architecture</div>
+                    <h2 class="text-4xl font-bold mb-8 text-white leading-tight">系统技术架构</h2>
+                    <div class="space-y-10">
+                        <div>
+                            <h4 class="text-accent text-xs font-mono font-bold mb-3 uppercase tracking-widest">01 /
+                                Backend-Driven</h4>
+                            <p class="text-sm text-muted leading-relaxed">采用 Django + HTMX +
+                                Alpine.js，彻底解决传统前端框架在高频数据流下的效能瓶颈。</p>
+                        </div>
+                        <div>
+                            <h4 class="text-accent text-xs font-mono font-bold mb-3 uppercase tracking-widest">02 / 混合存储
+                            </h4>
+                            <p class="text-sm text-muted leading-relaxed">MySQL 持久化历史日志 + Redis Hashes 存储瞬时快照，支撑 24/7
+                                高频监控。</p>
+                        </div>
+                        <div>
+                            <h4 class="text-accent text-xs font-mono font-bold mb-3 uppercase tracking-widest">03 /
+                                边缘运算优化</h4>
+                            <p class="text-sm text-muted leading-relaxed">在 CPU-only 环境下，通过深度特征工程压榨逻辑回归（LR）性能，实现毫秒级 ML
+                                推论。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Validation -->
+    <section id="validation" class="py-32 px-6 md:px-12 bg-black">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <div class="section-label mb-8">Validation</div>
+                    <h2 class="text-4xl font-bold mb-8 text-white leading-tight">算法设计</h2>
+                    <p class="text-muted leading-relaxed mb-10 text-lg">
+                        建模基于密歇根大学真实 CNC 铣床数据集。参考 IJSEM 2025 前沿研究，引入 1min/5min 多尺度滚动窗口捕捉特征，解决工业场景下的小样本与维度灾难问题。
+                    </p>
+                    <div class="flex gap-10">
+                        <div>
+                            <div class="text-3xl font-bold text-white mb-1">99.6%</div>
+                            <div class="text-[10px] text-muted uppercase font-mono">Precision Rate</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-white mb-1">&lt; 1ms</div>
+                            <div class="text-[10px] text-muted uppercase font-mono">Inference Time</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="glass-card p-6 rounded-2xl border-glow">
+                        <img src="images/IMG_Flow.png" alt="Data Flow" class="w-full h-auto rounded-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-32 pb-16 px-6 md:px-12 bg-black border-t border-white/5">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-left">
+                <div class="flex items-center gap-3 mb-6">
+                    <div
+                        class="w-6 h-6 bg-accent rounded flex items-center justify-center font-bold text-white text-xs">
+                        C</div>
+                    <span class="font-bold tracking-tight text-md font-mono text-white">CNC Cloud</span>
+                </div>
+                <p class="text-muted text-xs font-light max-w-xs">工业 4.0 预测性维护的探索之作 · Antigravity</p>
+            </div>
+            <div
+                class="flex flex-wrap justify-center gap-8 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
+                <a href="#" class="hover:text-accent transition-colors">GitHub 源代码</a>
+                <a href="#" class="hover:text-accent transition-colors">下载论文 (PDF)</a>
+                <a href="#" class="hover:text-accent transition-colors">联系作者</a>
+            </div>
+        </div>
+        <div class="mt-16 text-center text-[10px] text-white/20 font-mono tracking-widest uppercase">
+            &copy; 2026 Chanchihkai. System Operational.
+        </div>
+    </footer>
+
+    <script>
+        // Reveal animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+
+</html>

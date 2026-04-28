@@ -118,7 +118,7 @@
             <div class="space-y-4">
                 <template x-for="project in projects" :key="project.id">
                     <div class="project-card border border-border bg-surface/30 backdrop-blur-sm rounded-lg p-5 md:p-6 flex flex-col md:flex-row md:items-center gap-4 md:gap-8 cursor-pointer group"
-                        @click="window.open(project.demoLink || project.githubLink, '_blank')">
+                        @click="if(project.detailLink) { window.location.href = project.detailLink } else { window.open(project.demoLink || project.githubLink, '_blank') }">
 
                         <!-- Left: Date, Name & Version -->
                         <div class="flex-shrink-0 md:w-1/4">
@@ -203,17 +203,18 @@
                         date: '2026-04',
                         name: 'CNC 智能预警系统',
                         version: 'v3.5.0',
-                        description: '面向工业 4.0 的智能化预警中枢。以极致轻量的端侧 AI 实现毫秒级推断；集成大语言智能体，完成“诊断-工单”处理闭环。',
+                        description: '面向工业4.0的CNC智能化预警系统。以极致轻量的底层模型实现毫秒级推断，并集成大语言模型智能体，完成“发现问题-解决问题”完整闭环。',
                         tags: ['Django', 'AI-Agent', 'Machine Learning', 'Three.js'],
-                        demoLink: 'http://8.138.173.153/dashboard/',
-                        githubLink: 'https://github.com/zhanzhikai611-del/Industrial-Anomaly-Detection'
+                        demoLink: 'http://8.163.26.0/dashboard/',
+                        githubLink: 'https://github.com/zhanzhikai611-del/Industrial-Anomaly-Detection',
+                        detailLink: 'demo_1.html'
                     },
                     {
                         id: 2,
                         date: 'Stay Tuned',
                         name: '敬请期待',
                         version: '---',
-                        description: '更多面向工业场景与边缘计算的高性能工具与平台正在潜伏期...',
+                        description: '面向工业场景的智能mes正在开发中...',
                         tags: ['Coming Soon'],
                         demoLink: null,
                         githubLink: null
@@ -223,7 +224,7 @@
                         date: 'Stay Tuned',
                         name: '敬请期待',
                         version: '---',
-                        description: '更多极简主义数字产品即将上线。',
+                        description: '更多数字产品即将上线。',
                         tags: ['Coming Soon'],
                         demoLink: null,
                         githubLink: null
